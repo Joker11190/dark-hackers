@@ -9,3 +9,24 @@ templates/tools_backup.html
 python_lab.py
 templates/*backup*.html
 templates/*before_upgrade*.html
+
+# Secrets and environment
+.dark_hackers_secret
+.env*
+!.env.example
+
+# Databases and user data
+*.db
+*.sqlite
+*.sqlite3
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Backups
+*_backup.py
+*_before_*.py
+*.before_*
+*backup*.html
+*before*.html

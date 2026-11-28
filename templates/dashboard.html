@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة الطالب | DARK HACKERS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b0a;color:#eee;font-family:Arial,sans-serif}
+header{padding:18px;background:#101512;border-bottom:1px solid #29352f;font-weight:bold}
+main{max-width:950px;margin:25px auto;padding:15px}
+h1{color:#ff4654;font-size:25px}
+h2{font-size:19px;color:#ff5965}
+p{color:#ccc;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px}
+.card{background:#111715;border:1px solid #29352f;border-radius:14px;padding:19px;margin-bottom:15px}
+.stat{font-size:30px;font-weight:bold;color:#ff5965;margin:12px 0}
+small{color:#aaa}
+.bar{height:12px;background:#252d29;border-radius:20px;overflow:hidden;margin:15px 0}
+.fill{height:100%;background:linear-gradient(90deg,#8d1727,#ff5965);border-radius:20px}
+a,button{display:inline-block;background:#8d1727;color:white;padding:12px 17px;border:0;border-radius:8px;text-decoration:none;margin:5px;cursor:pointer}
+a:hover,button:hover{background:#b32236}
+.record{padding:12px 0;border-bottom:1px solid #29352f}
+.record:last-child{border:0}
+.logout{display:inline}
+
+/* DARK HACKERS - PRO STUDENT DASHBOARD */
+body{
+ background-color:#09090d;
+ color:#f4f4f7;
+}
+.dh-pro-card,.stat-card,.stats-card,.dashboard-card,
+.card,.panel,.progress-card{
+ border:1px solid #30232c;
+ border-radius:15px;
+ transition:transform .25s ease,border-color .25s ease,
+            box-shadow .25s ease;
+}
+.stat-card:hover,.stats-card:hover,.dashboard-card:hover,
+.card:hover,.panel:hover,.progress-card:hover{
+ border-color:#ff334f;
+ box-shadow:0 0 18px #ff174422;
+ transform:translateY(-3px);
+}
+.progress,.progress-bar,.progress-track{
+ overflow:hidden;
+ border-radius:30px;
+}
+.progress-bar,.progress-fill{
+ background:linear-gradient(90deg,#a80e2c,#ff334f,#45f59a);
+}
+button,.btn{
+ transition:.2s ease;
+}
+button:hover,.btn:hover{
+ box-shadow:0 0 15px #ff334f66;
+ transform:translateY(-2px);
+}
+table{
+ width:100%;
+ border-collapse:collapse;
+}
+th{
+ color:#ff526b;
+ background:#17121a;
+}
+td,th{
+ padding:12px;
+ border-bottom:1px solid #30232c;
+}
+input,select,textarea{
+ background:#111119;
+ color:#fff;
+ border:1px solid #39303a;
+ border-radius:9px;
+ padding:10px;
+ max-width:100%;
+}
+input:focus,select:focus,textarea:focus{
+ outline:none;
+ border-color:#ff334f;
+ box-shadow:0 0 10px #ff334f33;
+}
+@media(max-width:600px){
+ table{display:block;overflow-x:auto;white-space:nowrap}
+ .container,main{max-width:100%;padding-left:12px;padding-right:12px}
+}
+
+</style>
+<link rel="stylesheet" href="/static/css/dh_pro.css">
+</head>
+<body>
+<header>💀 DARK HACKERS | أكاديمية المتعلمين</header>
+<main>
+<div class="card">
+<h1>أهلاً {{ username }} 👋</h1>
+<p>دي لوحة متابعة رحلتك التعليمية. استمر في التعلم والتطبيق، وكل إنجاز بيتسجل في حسابك.</p>
+<a href="/academy/web">ابدأ التعلم</a>
+<form class="logout" method="post" action="/logout">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button type="submit">تسجيل الخروج</button>
+</form>
+</div>
+
+<div class="grid">
+<div class="card">
+<small>الدروس المكتملة</small>
+<div class="stat">{{ completed|default(0) }} / {{ total|default(0) }}</div>
+</div>
+<div class="card">
+<small>نسبة التقدم</small>
+<div class="stat">{{ percentage|default(0) }}%</div>
+<div class="bar"><div class="fill" style="width:{{ percentage|default(0) }}%"></div></div>
+</div>
+<div class="card">
+<small>متوسط درجاتك</small>
+<div class="stat">{{ average|default(0) }}%</div>
+</div>
+<div class="card">
+<small>الاختبارات المسجلة</small>
+<div class="stat">{{ scores_count|default(0) }}</div>
+</div>
+</div>
+
+<div class="card">
+<h2>📊 سجل تقدمك</h2>
+{% if progress %}
+{% for item in progress %}
+<div class="record">
+<strong>{{ item.section }}</strong> — الدرس رقم {{ item.lesson_id + 1 }}
+<p>
+الحالة: {{ "مكتمل ✅" if item.completed else "لم يكتمل بعد" }}
+{% if item.score is not none %}
+<br>الدرجة: {{ item.score }} من 100
+{% endif %}
+</p>
+</div>
+{% endfor %}
+{% else %}
+<p>لسه مفيش دروس مسجلة. ابدأ أول درس عشان تتابع تقدمك هنا.</p>
+{% endif %}
+</div>
+
+<div class="card">
+<h2>🚀 نصيحة ليك</h2>
+<p>التقدم الحقيقي مش بالسرعة، لكن بالاستمرار. اتعلم خطوة، وطبّق خطوة، وطور مستواك كل يوم.</p>
+</div>
+</main>
+</body>
+</html>

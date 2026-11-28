@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>Certificate | DARK HACKERS</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:25px;
+ background:#09090d;color:#fff;
+ font-family:Tahoma,Arial,sans-serif;
+}
+.actions{
+ max-width:950px;margin:0 auto 20px;
+ display:flex;justify-content:center;gap:12px;flex-wrap:wrap
+}
+button,a{
+ padding:12px 22px;border:1px solid #ff3455;
+ border-radius:9px;background:#a90e30;
+ color:white;text-decoration:none;cursor:pointer;
+}
+.certificate{
+ max-width:950px;min-height:650px;
+ margin:auto;padding:12px;
+ background:linear-gradient(135deg,#27101b,#11121a 55%,#17231c);
+ border:2px solid #d9ad62;
+ box-shadow:0 0 35px #ff244422;
+}
+.inner{
+ min-height:620px;padding:45px 25px;
+ border:1px solid #d9ad6280;
+ text-align:center;position:relative;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+}
+.logo{font-size:23px;font-weight:bold;letter-spacing:3px}
+.logo span{color:#ff3455}
+.skull{font-size:38px;margin-bottom:8px}
+.line{width:110px;height:3px;background:#ff3455;margin:18px auto}
+.kicker{color:#d9ad62;letter-spacing:3px;font-size:13px}
+h1{font-size:clamp(30px,6vw,52px);margin:12px 0;color:#e8c77e}
+.subtitle{color:#ddd;font-size:18px}
+.student{
+ font-size:clamp(25px,5vw,40px);
+ color:#fff;margin:18px 0;
+ border-bottom:1px solid #d9ad62;
+ padding:0 25px 12px;
+}
+.course{font-size:23px;color:#ff536e;margin:12px}
+.description{max-width:650px;color:#c7c7ce;line-height:2}
+.details{
+ width:100%;display:flex;justify-content:space-around;
+ gap:20px;flex-wrap:wrap;margin-top:35px
+}
+.detail{font-size:13px;color:#d9ad62}
+.detail strong{display:block;color:#fff;margin-top:8px}
+.signature{margin-top:35px;color:#ddd;font-size:13px}
+.signature b{display:block;color:#d9ad62;font-size:16px;margin-top:8px}
+@media(max-width:600px){
+ body{padding:10px}
+ .inner{padding:35px 12px}
+ .certificate{min-height:600px}
+ .details{gap:12px}
+}
+@media print{
+ @page{size:A4 landscape;margin:8mm}
+ body{background:#fff;padding:0}
+ .actions{display:none}
+ .certificate{
+  max-width:none;min-height:180mm;
+  box-shadow:none;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+ }
+ .inner{min-height:170mm}
+}
+</style>
+</head>
+<body>
+
+<div class="actions">
+ <button onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+ <a href="/account">العودة لحساب الطالب</a>
+</div>
+
+<main class="certificate">
+ <div class="inner">
+  <div class="skull">💀</div>
+  <div class="logo">DARK <span>HACKERS</span></div>
+  <div class="line"></div>
+  <div class="kicker">ACADEMY • CERTIFICATE OF COMPLETION</div>
+  <h1>شهادة إتمام</h1>
+  <div class="subtitle">تشهد أكاديمية DARK HACKERS بأن الطالب</div>
+
+  <div class="student">{{ student_name }}</div>
+
+  <div class="subtitle">قد أتم بنجاح المسار التعليمي</div>
+  <div class="course">{{ course_name }}</div>
+
+  <p class="description">
+   تقديرًا لجهوده في التعلم والتطبيق واجتياز متطلبات هذا المسار،
+   نتمنى له دوام النجاح والتقدم في رحلته التعليمية.
+  </p>
+
+  <div class="details">
+   <div class="detail">
+    CERTIFICATE ID
+    <strong>{{ certificate_number }}</strong>
+   </div>
+   <div class="detail">
+    COMPLETION DATE
+    <strong>{{ completion_date }}</strong>
+   </div>
+   <div class="detail">
+    ISSUED BY
+    <strong>DARK HACKERS ACADEMY</strong>
+   </div>
+  </div>
+
+  <div class="signature">
+   إدارة الأكاديمية
+   <b>DARK HACKERS</b>
+  </div>
+ </div>
+</main>
+
+</body>
+</html>

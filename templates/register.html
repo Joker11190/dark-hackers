@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إنشاء حساب | DARK HACKERS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080b0a;color:#eee;font-family:Arial;display:grid;place-items:center;min-height:100vh;padding:18px}
+.card{width:100%;max-width:420px;background:#111715;border:1px solid #29352f;border-radius:16px;padding:25px}
+h1{color:#ff4654;text-align:center}p{color:#aaa;line-height:1.8}
+input{width:100%;padding:14px;margin:8px 0;background:#080b0a;border:1px solid #39483f;border-radius:8px;color:white}
+button{width:100%;padding:14px;margin-top:12px;background:#981b2c;color:white;border:0;border-radius:8px;font-weight:bold}
+a{color:#ff6975}.msg{color:#ff9da5}
+</style>
+<link rel="stylesheet" href="/static/css/dh_pro.css">
+</head>
+<body><div class="card">
+<h1>💀 DARK HACKERS</h1><h2>إنشاء حساب طالب</h2>
+<p>أنشئ حسابك لمتابعة الدروس وحفظ درجاتك.</p>
+{% for message in get_flashed_messages() %}<p class="msg">{{ message }}</p>{% endfor %}
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input name="username" placeholder="اسم المستخدم" minlength="3" maxlength="20" required>
+<input type="password" name="password" placeholder="كلمة المرور (8 أحرف على الأقل)" minlength="8" required>
+<input type="password" name="confirm" placeholder="تأكيد كلمة المرور" minlength="8" required>
+<button>إنشاء الحساب</button>
+</form>
+<p>عندك حساب؟ <a href="/login">سجل الدخول</a></p>
+</div></body></html>

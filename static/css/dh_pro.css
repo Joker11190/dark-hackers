@@ -1,0 +1,98 @@
+/* DARK HACKERS PRO - GLOBAL DESIGN SYSTEM */
+:root{
+ --dh-bg:#08090e;
+ --dh-panel:#12131c;
+ --dh-panel2:#191a25;
+ --dh-red:#ff2548;
+ --dh-red2:#a9002c;
+ --dh-green:#42f5a0;
+ --dh-text:#f5f5fa;
+ --dh-muted:#a4a5b4;
+ --dh-border:#2b2c38;
+}
+html{scroll-behavior:smooth}
+body{
+ background:
+ radial-gradient(ellipse at 10% 0%,#3b0b1b33,transparent 35%),
+ radial-gradient(ellipse at 90% 80%,#172a2530,transparent 35%),
+ var(--dh-bg)!important;
+ color:var(--dh-text);
+}
+body::after{
+ content:"";
+ position:fixed;
+ top:0;left:-100%;
+ width:70%;height:2px;
+ z-index:99999;pointer-events:none;
+ background:linear-gradient(90deg,transparent,var(--dh-red),#ff9aaa,transparent);
+ box-shadow:0 0 12px var(--dh-red);
+ animation:dhTopLine 7s linear infinite;
+}
+@keyframes dhTopLine{
+ to{left:150%}
+}
+h1,h2,h3{
+ text-wrap:balance;
+}
+h1{letter-spacing:-.5px}
+button,.btn{
+ border:1px solid #ff526b!important;
+ border-radius:10px!important;
+ background:linear-gradient(135deg,#e91d43,#8f102b)!important;
+ color:white!important;
+ font-weight:bold;
+ transition:transform .22s,box-shadow .22s,filter .22s;
+}
+button:hover,.btn:hover{
+ transform:translateY(-3px);
+ box-shadow:0 7px 25px #ff254844;
+ filter:brightness(1.12);
+}
+a{transition:color .2s,border-color .2s}
+.card,.academy-card,.tool-card,.course-card,
+.stat-card,.stats-card,.dashboard-card,
+.panel,.progress-card,.lesson-card,
+section{
+ border-color:var(--dh-border);
+}
+.card:hover,.academy-card:hover,.tool-card:hover,
+.course-card:hover,.dashboard-card:hover{
+ border-color:var(--dh-red);
+ box-shadow:0 10px 30px #ff25481c;
+ transform:translateY(-4px);
+}
+input,textarea,select{
+ background:#10111a!important;
+ color:var(--dh-text)!important;
+ border:1px solid #383947!important;
+ border-radius:9px!important;
+}
+input:focus,textarea:focus,select:focus{
+ outline:none;
+ border-color:var(--dh-red)!important;
+ box-shadow:0 0 0 3px #ff254822!important;
+}
+pre{
+ border:1px solid #284536;
+ border-radius:12px;
+}
+progress{
+ accent-color:var(--dh-red);
+}
+hr{border-color:var(--dh-border)}
+::selection{
+ background:var(--dh-red);
+ color:white;
+}
+@media(max-width:650px){
+ button,.btn{max-width:100%}
+ img{max-width:100%;height:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important;
+  transition-duration:.01ms!important;
+ }
+}

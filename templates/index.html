@@ -77,7 +77,41 @@ footer{text-align:center;color:#666;padding:25px;border-top:1px solid #202b25}
  .grid{grid-template-columns:1fr}
  .welcome h1{font-size:22px}
 }
+
+/* DARK HACKERS GLOBAL RED NEON */
+body{
+ isolation:isolate;
+}
+body::before{
+ content:"";
+ position:fixed;
+ inset:-50%;
+ z-index:-1;
+ pointer-events:none;
+ opacity:.16;
+ background:repeating-linear-gradient(
+  135deg,
+  transparent 0 38px,
+  #ff1744 39px 41px,
+  transparent 42px 85px
+ );
+ animation:dhGlobalRed 12s linear infinite;
+}
+@keyframes dhGlobalRed{
+ from{background-position:0 0}
+ to{background-position:300px 300px}
+}
+.card,.academy-card,.tool-card,.course-card{
+ transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+.card:hover,.academy-card:hover,.tool-card:hover,.course-card:hover{
+ transform:translateY(-5px);
+ border-color:#ff334f;
+ box-shadow:0 0 18px #ff174433;
+}
+
 </style>
+<link rel="stylesheet" href="/static/css/dh_pro.css">
 </head>
 <body>
 
@@ -108,7 +142,7 @@ footer{text-align:center;color:#666;padding:25px;border-top:1px solid #202b25}
 
   <h2 class="section-title">📊 نظرة عامة على المنصة</h2>
   <section class="stats">
-   <div class="stat"><small>الأقسام</small><strong>05</strong></div>
+   <div class="stat"><small>الأقسام</small><strong>14</strong></div>
    <div class="stat"><small>الأدوات</small><strong>06</strong></div>
    <div class="stat"><small>التعلم</small><strong>24/7</strong></div>
   </section>
@@ -144,7 +178,137 @@ footer{text-align:center;color:#666;padding:25px;border-top:1px solid #202b25}
    </article>
   </section>
 
-  <h2 class="section-title" id="terminal">💻 SYSTEM TERMINAL</h2>
+
+<h2 class="section-title">🚀 أكاديمية DARK HACKERS المتقدمة</h2>
+<section class="grid">
+
+
+<article class="card">
+<div class="icon">🌐</div>
+<h3>تطوير المواقع</h3>
+<p>HTML وCSS وJavaScript وإنشاء المواقع ونشرها</p>
+<a class="btn" href="/academy/web">دخول القسم ←</a>
+</article>
+
+<article class="card">
+<div class="icon">🐍</div>
+<h3>Python Academy</h3>
+<p>تعلم بايثون من الصفر وتنفيذ المشاريع</p>
+<a class="btn" href="/academy/python">دخول القسم ←</a>
+</article>
+
+<article class="card">
+<div class="icon">💻</div>
+<h3>أكاديمية البرمجة</h3>
+<p>لغات البرمجة وقواعد البيانات وواجهات API</p>
+<a class="btn" href="/academy/programming">دخول القسم ←</a>
+</article>
+
+<article class="card">
+<div class="icon">🕵️</div>
+<h3>الاختراق الأخلاقي</h3>
+<p>تعلم اختبار الاختراق في بيئات مصرح بها</p>
+<a class="btn" href="/academy/hacking">دخول القسم ←</a>
+</article>
+
+<article class="card">
+<div class="icon">🔍</div>
+<h3>مختبر الثغرات</h3>
+<p>اكتشاف الثغرات وفهمها وإصلاحها</p>
+<a class="btn" href="/academy/vulnerabilities">دخول القسم ←</a>
+</article>
+
+<article class="card">
+<div class="icon">📡</div>
+<h3>أمن الشبكات</h3>
+<p>تحليل الشبكات والبروتوكولات وحمايتها</p>
+<a class="btn" href="/academy/network">دخول القسم ←</a>
+</article>
+
+<article class="card">
+<div class="icon">🐧</div>
+<h3>Linux & Kali</h3>
+<p>تعلم لينكس وإدارة النظام والطرفية</p>
+<a class="btn" href="/academy/linux">دخول القسم ←</a>
+</article>
+
+<article class="card">
+<div class="icon">📱</div>
+<h3>تطوير Android</h3>
+<p>تعلم إنشاء تطبيقات أندرويد</p>
+<a class="btn" href="/academy/android">دخول القسم ←</a>
+</article>
+
+<article class="card">
+<div class="icon">🚀</div>
+<h3>نشر المواقع</h3>
+<p>GitHub وVercel وRender والاستضافة</p>
+<a class="btn" href="/academy/deployment">دخول القسم ←</a>
+</article>
+
+<article class="card">
+<div class="icon">🧪</div>
+<h3>المعامل العملية</h3>
+<p>تدريبات ومشاريع واختبارات تعليمية</p>
+<a class="btn" href="/academy/labs">دخول القسم ←</a>
+</article>
+</section>
+
+
+<h2 class="section-title">📱 أكاديميات المنصات والتطبيقات</h2>
+<section class="grid">
+
+<article class="card">
+<div class="icon"><img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt="TikTok" width="48" height="48"></div>
+<h3>TikTok Academy</h3><p>حماية الحسابات والاسترجاع والحظر والخصوصية.</p>
+<a class="btn" href="/academy/tiktok">دخول القسم ←</a>
+</article>
+
+<article class="card">
+<div class="icon"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram" width="48" height="48"></div>
+<h3>Instagram Academy</h3><p>استعادة الحسابات وتأمينها وحل مشكلات التعطيل.</p>
+<a class="btn" href="/academy/instagram">دخول القسم ←</a>
+</article>
+
+<article class="card">
+<div class="icon"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp" width="48" height="48"></div>
+<h3>WhatsApp Academy</h3><p>حماية المحادثات واستعادة الحساب والتحقق بخطوتين.</p>
+<a class="btn" href="/academy/whatsapp">دخول القسم ←</a>
+</article>
+
+<article class="card">
+<div class="icon"><img src="https://cdn.simpleicons.org/facebook/0866FF" alt="Facebook" width="48" height="48"></div>
+<h3>Facebook Academy</h3><p>تأمين الحسابات والصفحات واستعادة الوصول.</p>
+<a class="btn" href="/academy/facebook">دخول القسم ←</a>
+</article>
+
+<article class="card">
+<div class="icon"><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram" width="48" height="48"></div>
+<h3>Telegram Academy</h3><p>القنوات والجروبات والبوتات وحماية الحساب.</p>
+<a class="btn" href="/academy/telegram">دخول القسم ←</a>
+</article>
+
+<article class="card">
+<div class="icon">🤖</div><h3>AI Voice Assistant</h3>
+<p>مساعد صوتي ذكي وتحويل الكلام إلى نص والعكس.</p>
+<a class="btn" href="/academy/ai_voice">دخول القسم ←</a>
+</article>
+
+<article class="card">
+<div class="icon">☠️</div><h3>DARK VIRUS LAB</h3>
+<p>موسوعة الفيروسات وتحليلها ومحاكاة تعليمية آمنة.</p>
+<a class="btn" href="/academy/virus_lab">دخول المختبر ←</a>
+</article>
+
+<article class="card">
+<div class="icon">🕷️</div><h3>DARK LABS</h3>
+<p>سكربتات وتجارب أمن سيبراني داخل مختبر آمن.</p>
+<a class="btn" href="/academy/dark_labs">دخول المختبر ←</a>
+</article>
+
+</section>
+
+<h2 class="section-title" id="terminal">💻 SYSTEM TERMINAL</h2>
   <section class="terminal">
    <div><span class="red">root@dark-hackers</span>:~# system_status</div>
    <div>[+] PLATFORM: DARK HACKERS</div>
@@ -161,6 +325,33 @@ footer{text-align:center;color:#666;padding:25px;border-top:1px solid #202b25}
  LEARN • BUILD • PROTECT<br>
  © 2026
 </footer>
+
+
+<!-- DARK HACKERS STUDENT ACCOUNT -->
+<style>
+.dh-account-bar{
+position:fixed;bottom:15px;left:15px;z-index:9999;
+display:flex;gap:8px;align-items:center;
+background:#101512;border:1px solid #ff4654;
+border-radius:30px;padding:9px 13px;
+box-shadow:0 4px 20px #0009;font-family:Arial
+}
+.dh-account-bar a{
+color:white;background:#8d1727;text-decoration:none;
+padding:9px 13px;border-radius:20px;font-size:13px
+}
+.dh-account-bar .dh-name{color:#7dffad;font-size:13px}
+</style>
+<div class="dh-account-bar">
+{% if session.get('user_id') %}
+<span class="dh-name">👤 {{ session.get('username') }}</span>
+<a href="/account">لوحة الطالب</a>
+{% else %}
+<a href="/login">تسجيل الدخول</a>
+<a href="/register">إنشاء حساب</a>
+{% endif %}
+</div>
+<!-- END STUDENT ACCOUNT -->
 
 </body>
 </html>

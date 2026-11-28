@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<title>{{ lesson.title }} | DARK HACKERS</title>
+
+<style>
+:root{
+ --bg:#09090d;
+ --panel:#121219;
+ --panel2:#181820;
+ --red:#ff334f;
+ --green:#45f59a;
+ --text:#f4f4f7;
+ --muted:#a6a6b3;
+ --border:#292932;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Tahoma,sans-serif;
+ line-height:1.8;
+}
+a{color:inherit}
+header{
+ position:sticky;top:0;z-index:100;
+ background:#0c0c12ed;
+ backdrop-filter:blur(14px);
+ border-bottom:1px solid var(--border);
+ padding:15px 5%;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;flex-wrap:wrap;
+}
+.brand{font-size:19px;font-weight:bold;color:white;text-decoration:none}
+.brand span{color:var(--red)}
+.breadcrumb{font-size:13px;color:var(--muted)}
+.breadcrumb a{color:var(--red);text-decoration:none}
+.container{max-width:1150px;margin:30px auto;padding:0 18px}
+.hero{
+ position:relative;overflow:hidden;
+ background:linear-gradient(135deg,#1b1018,#11121b 65%,#101a17);
+ border:1px solid #49202d;border-radius:20px;
+ padding:30px;margin-bottom:22px;
+ box-shadow:0 15px 45px #0005;
+}
+.hero:after{
+ content:"";position:absolute;width:220px;height:220px;
+ border-radius:50%;background:#ff334f12;
+ left:-70px;top:-100px;filter:blur(10px);
+}
+.eyebrow{color:var(--green);font-size:12px;letter-spacing:2px}
+h1{font-size:clamp(25px,4vw,38px);margin:8px 0;color:white}
+.hero p{color:#c5c5cf;margin:8px 0}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.pill{
+ background:#ffffff0b;border:1px solid #ffffff17;
+ border-radius:30px;padding:6px 13px;
+ color:#ddd;font-size:12px;
+}
+.progress-card{
+ background:var(--panel);border:1px solid var(--border);
+ padding:17px 20px;border-radius:15px;margin-bottom:22px;
+}
+.progress-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.progress-top span{font-size:13px;color:var(--muted)}
+.progress-top strong{color:var(--green)}
+.progress-track{
+ height:8px;background:#292932;border-radius:20px;
+ overflow:hidden;margin-top:12px;
+}
+.progress-fill{
+ height:100%;border-radius:20px;
+ background:linear-gradient(90deg,var(--red),var(--green));
+ width:{{ (((lesson_id + 1) / total * 100) if total else 0)|int }}%;
+}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px}
+.content{min-width:0}
+.sidebar{
+ position:sticky;top:95px;align-self:start;
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:18px;
+}
+.sidebar h3{margin:0 0 12px;color:var(--red);font-size:15px}
+.sidebar a{
+ display:block;padding:9px 10px;margin:5px 0;
+ color:var(--muted);text-decoration:none;
+ border-radius:8px;font-size:13px;
+}
+.sidebar a:hover{background:#ff334f15;color:white}
+.lesson-card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:16px;padding:23px;margin-bottom:17px;
+}
+.lesson-card h2{
+ color:var(--red);font-size:20px;margin:0 0 13px;
+}
+.lesson-card p,.lesson-card li{
+ color:#d0d0d8;font-size:15px;line-height:2.1;
+}
+.lesson-card p{white-space:pre-line}
+.lesson-card ul{padding-right:22px}
+.code-box{
+ background:#080b0d;border:1px solid #26372f;
+ border-radius:12px;overflow:hidden;margin-top:12px;
+}
+.code-head{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;padding:10px 14px;background:#151b19;
+ color:var(--green);font-size:12px;
+}
+pre{
+ direction:ltr;text-align:left;margin:0;padding:18px;
+ overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+ color:#8dffb5;font-size:13px;line-height:1.8;
+ font-family:monospace;
+}
+button,.nav a{
+ border:0;cursor:pointer;text-decoration:none;
+ display:inline-block;border-radius:9px;
+ padding:11px 17px;font-weight:bold;
+ transition:.2s;font-size:13px;
+}
+button{background:var(--red);color:white}
+button:hover,.nav a:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.copy-btn{background:#26372f;color:var(--green);padding:7px 12px}
+.complete-btn{background:linear-gradient(135deg,#e72e49,#a91631);padding:13px 20px}
+.question-option{
+ display:block;background:#191922;border:1px solid var(--border);
+ padding:12px 14px;margin:9px 0;border-radius:10px;
+ cursor:pointer;color:#ddd;transition:.2s;
+}
+.question-option:hover{border-color:var(--red)}
+.question-option input{accent-color:var(--red);margin-left:9px}
+#result,#completeResult{font-weight:bold;margin-top:12px}
+.nav{
+ display:flex;justify-content:space-between;
+ gap:10px;flex-wrap:wrap;margin:22px 0 100px;
+}
+.nav a{background:#25252e;color:white}
+.nav .next{background:var(--red)}
+.empty-note{color:var(--muted);font-size:13px}
+.dh-account-bar{
+ position:fixed;bottom:14px;left:14px;z-index:999;
+ display:flex;gap:8px;align-items:center;
+ background:#111119;border:1px solid #66303a;
+ border-radius:30px;padding:8px 12px;
+ box-shadow:0 5px 25px #0009;
+}
+.dh-account-bar a{
+ color:white;background:#8d1727;text-decoration:none;
+ padding:7px 12px;border-radius:20px;font-size:12px;
+}
+.dh-account-bar .dh-name{color:var(--green);font-size:12px}
+footer{text-align:center;color:#656570;font-size:12px;padding:25px}
+@media(max-width:800px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:static}
+ .sidebar-links{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+}
+@media(max-width:500px){
+ header{padding:12px 15px}
+ .container{padding:0 12px;margin:18px auto}
+ .hero{padding:21px}
+ .lesson-card{padding:17px}
+ .lesson-card h2{font-size:18px}
+ .sidebar-links{grid-template-columns:1fr}
+ .dh-account-bar{left:8px;bottom:8px}
+}
+
+/* Animated DARK HACKERS red neon stripes */
+.neon-lines{
+ position:fixed;inset:0;overflow:hidden;
+ pointer-events:none;z-index:0;opacity:.32;
+}
+.neon-lines::before,.neon-lines::after{
+ content:"";position:absolute;width:180%;height:4px;
+ left:-40%;background:repeating-linear-gradient(
+  90deg,transparent 0 25px,#ff1744 25px 65px,
+  transparent 65px 90px);
+ box-shadow:0 0 8px #ff003c,0 0 20px #ff003c;
+ transform:rotate(-12deg);
+ animation:dhRedMove 6s linear infinite;
+}
+.neon-lines::before{top:25%}
+.neon-lines::after{top:75%;animation-delay:3s}
+@keyframes dhRedMove{
+ from{translate:-15% 0}
+ to{translate:15% 0}
+}
+
+</style>
+<link rel="stylesheet" href="/static/css/dh_pro.css">
+</head>
+
+<body>
+<div class="neon-lines"></div>
+
+<header>
+ <a class="brand" href="/">💀 DARK <span>HACKERS</span></a>
+ <div class="breadcrumb">
+  <a href="/">الرئيسية</a> /
+  <a href="/academy/{{ section }}">{{ data.title }}</a> /
+  الدرس الحالي
+ </div>
+</header>
+
+<div class="container">
+
+ <section class="hero">
+  <div class="eyebrow">DARK HACKERS ACADEMY</div>
+  <h1>{{ lesson.title }}</h1>
+  <p>{{ lesson.intro }}</p>
+  <div class="meta">
+   <span class="pill">📚 {{ data.title }}</span>
+   <span class="pill">🎯 درس رقم {{ lesson_id + 1 }}</span>
+   <span class="pill">🧠 شرح وتطبيق واختبار</span>
+  </div>
+ </section>
+
+ <div class="progress-card">
+  <div class="progress-top">
+   <span>تقدمك داخل المسار</span>
+   <strong>{{ lesson_id + 1 }} من {{ total }}</strong>
+  </div>
+  <div class="progress-track">
+   <div class="progress-fill"></div>
+  </div>
+ </div>
+
+ <div class="layout">
+
+  <main class="content">
+
+   <section class="lesson-card" id="intro">
+    <h2>🚀 مقدمة الدرس</h2>
+    <p>{{ lesson.intro }}</p>
+   </section>
+
+   {% for part in lesson.sections %}
+   <section class="lesson-card" id="part-{{ loop.index }}">
+    <h2>📖 {{ part.heading }}</h2>
+    <p>{{ part.body }}</p>
+   </section>
+   {% endfor %}
+
+   {% for example in lesson.examples %}
+   <section class="lesson-card">
+    <h2>💻 {{ example.title }}</h2>
+    <div class="code-box">
+     <div class="code-head">
+      <span>⌨️ مثال تطبيقي</span>
+      <button class="copy-btn" onclick="copyCode(this)">نسخ الكود</button>
+     </div>
+     <pre class="code">{{ example.code }}</pre>
+    </div>
+   </section>
+   {% endfor %}
+
+   <section class="lesson-card" id="practice">
+    <h2>🎯 التطبيق العملي</h2>
+    <p>{{ lesson.task }}</p>
+    <button class="complete-btn" id="completeLesson" onclick="completeLesson()">
+     ✅ إكمال الدرس وحفظ التقدم
+    </button>
+    <p id="completeResult"></p>
+   </section>
+
+   <section class="lesson-card" id="quiz">
+    <h2>🧠 اختبر فهمك</h2>
+    <p>{{ lesson.question }}</p>
+
+    {% for option in lesson.options %}
+    <label class="question-option">
+     <input type="radio" name="answer" value="{{ loop.index0 }}">
+     {{ option }}
+    </label>
+    {% endfor %}
+
+    <button onclick="checkAnswer()">تحقق من الإجابة</button>
+    <p id="result"></p>
+   </section>
+
+   <div class="nav">
+    {% if lesson_id > 0 %}
+    <a href="/academy/{{ section }}/{{ lesson_id - 1 }}">← الدرس السابق</a>
+    {% endif %}
+
+    {% if lesson_id + 1 < total %}
+    <a class="next" href="/academy/{{ section }}/{{ lesson_id + 1 }}">الدرس التالي →</a>
+    {% else %}
+    <a class="next" href="/academy/{{ section }}">إنهاء المسار والعودة للقسم</a>
+    {% endif %}
+   </div>
+
+  </main>
+
+  <aside class="sidebar">
+   <h3>📌 محتويات الدرس</h3>
+   <div class="sidebar-links">
+    <a href="#intro">🚀 مقدمة الدرس</a>
+    {% for part in lesson.sections %}
+    <a href="#part-{{ loop.index }}">📖 {{ part.heading }}</a>
+    {% endfor %}
+    <a href="#practice">🎯 التطبيق العملي</a>
+    <a href="#quiz">🧠 الاختبار</a>
+   </div>
+   <hr style="border-color:var(--border);margin:15px 0">
+   <p class="empty-note">استمر في التعلم والتطبيق. كل خطوة بتقربك من الاحتراف.</p>
+  </aside>
+
+ </div>
+</div>
+
+<footer>© DARK HACKERS — LEARN • PRACTICE • EVOLVE</footer>
+
+<script>
+const explanation = {{ lesson.why|tojson }};
+const sectionKey = {{ section|tojson }};
+const lessonId = {{ lesson_id }};
+const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+
+async function completeLesson(){
+ const result = document.getElementById("completeResult");
+ const button = document.getElementById("completeLesson");
+ button.disabled = true;
+ button.textContent = "جارٍ حفظ التقدم...";
+
+ try{
+  const response = await fetch("/account/progress/complete",{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "X-CSRF-Token":csrfToken
+   },
+   body:JSON.stringify({
+    section:sectionKey,
+    lesson_id:lessonId
+   })
+  });
+
+  const data = await response.json();
+  result.textContent = data.ok
+   ? "✅ تم حفظ إكمال الدرس في حسابك."
+   : (data.error || "تعذر الحفظ.");
+  result.style.color = data.ok ? "#45f59a" : "#ff334f";
+ }catch(e){
+  result.textContent = "تعذر الاتصال. حاول مرة أخرى.";
+  result.style.color = "#ff334f";
+ }finally{
+  button.disabled = false;
+  button.textContent = "✅ إكمال الدرس وحفظ التقدم";
+ }
+}
+
+async function checkAnswer(){
+ const selected = document.querySelector('input[name="answer"]:checked');
+ const result = document.getElementById("result");
+
+ if(!selected){
+  result.textContent = "اختر إجابة أولاً.";
+  result.style.color = "#ff334f";
+  return;
+ }
+
+ result.textContent = "جارٍ التحقق وحفظ النتيجة...";
+ result.style.color = "#aaa";
+
+ try{
+  const response = await fetch("/account/progress/score",{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "X-CSRF-Token":csrfToken
+   },
+   body:JSON.stringify({
+    section:sectionKey,
+    lesson_id:lessonId,
+    selected:Number(selected.value)
+   })
+  });
+
+  const data = await response.json();
+
+  if(!data.ok){
+   result.textContent = data.error || "تعذر حفظ النتيجة.";
+   result.style.color = "#ff334f";
+   return;
+  }
+
+  if(data.correct){
+   result.textContent = "✅ إجابة صحيحة! درجتك 100/100. " + explanation;
+   result.style.color = "#45f59a";
+  }else{
+   result.textContent = "❌ إجابة غير صحيحة. درجتك 0/100. راجع الشرح وحاول مرة أخرى.";
+   result.style.color = "#ff334f";
+  }
+ }catch(e){
+  result.textContent = "تعذر الاتصال بالسيرفر. حاول مرة أخرى.";
+  result.style.color = "#ff334f";
+ }
+}
+
+function copyCode(button){
+ const code = button.closest(".code-box").querySelector("pre").innerText;
+
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(code).then(()=>{
+   button.textContent = "تم النسخ ✓";
+   setTimeout(()=>button.textContent="نسخ الكود",1800);
+  }).catch(()=>{
+   button.textContent = "انسخ الكود يدوياً";
+  });
+ }else{
+  button.textContent = "انسخ الكود يدوياً";
+ }
+}
+</script>
+
+<div class="dh-account-bar">
+ {% if session.get('user_id') %}
+ <span class="dh-name">👤 {{ session.get('username') }}</span>
+ <a href="/account">لوحة الطالب</a>
+ {% else %}
+ <a href="/login">تسجيل الدخول</a>
+ <a href="/register">إنشاء حساب</a>
+ {% endif %}
+</div>
+
+</body>
+</html>
